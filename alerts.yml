@@ -1,0 +1,29 @@
+groups:
+  - name: flask_alerts
+    rules:
+
+      - alert: HighErrorRate
+        expr: sum(rate(flask_http_request_duration_seconds_count{status!="200"}[1m])) /
+              sum(rate(flask_http_request_duration_seconds_count[1m])) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Alta taxa de erro"
+
+      - alert: HighLatency
+        expr: rate(flask_http_request_duration_seconds_sum[1m]) /
+              rate(flask_http_request_duration_seconds_count[1m]) > 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latência alta"
+
+      - alert: NoTraffic
+        expr: sum(rate(flask_http_request_duration_seconds_count[1m])) == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Sem tráfego"
