@@ -5,7 +5,7 @@ ERROR_ENDPOINT="/error"
 
 while true
 do
-    RANDOM_NUMBER=$((RANDOM % 20))
+    RANDOM_NUMBER=$((RANDOM % 6))
 
     if [ "$RANDOM_NUMBER" -eq 1 ]; then
         echo "Gerando erro..."
@@ -17,5 +17,5 @@ do
 
     INTERVAL=$(($RANDOM_NUMBER / 10))
 
-    sleep 0.$INTERVAL
+    sleep 0.0$INTERVAL
 done

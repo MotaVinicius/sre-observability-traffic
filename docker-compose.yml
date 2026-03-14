@@ -2,6 +2,7 @@ services:
 
   web:
     image: kubedevio/rotten-potatoes:v1
+    container_name: rotten-potatoes
     ports:
       - 8080:5000
     networks:
@@ -17,6 +18,7 @@ services:
 
   mongodb:
     image: mongo:7.0
+    container_name: mongodb
     volumes:
       - db_mongo:/data/db
     networks:
@@ -27,6 +29,7 @@ services:
 
   prometheus:
     image: prom/prometheus:v3
+    container_name: prometheus
     ports:
       - 9090:9090
     networks:
@@ -34,9 +37,20 @@ services:
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - ./alerts.yml:/etc/prometheus/alerts.yml
+  
+  alertmanager:
+    image: prom/alertmanager
+    container_name: alertmanager
+    ports:
+      - 9093:9093
+    networks:
+      - prometheus-network
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml
 
   grafana:
     image: grafana/grafana:12.3
+    container_name: grafana
     ports:
       - 3000:3000
     networks:
